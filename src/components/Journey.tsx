@@ -8,9 +8,9 @@ const venturesData = [
   {
     id: "verplex",
     title: "Verplex Solutions",
-    subtitle: "Tech Consultancy Firm",
-    description: "At Verplex Solutions, we operate as a strategic technology partner for businesses looking to scale. Rather than just writing code, we architect end-to-end digital solutions—from enterprise automation to complex web infrastructure. Our primary focus is on eliminating operational bottlenecks and delivering custom software that drives measurable ROI and long-term efficiency.",
-    link: null, // Add link here later if Verplex gets a website
+    subtitle: "Software and Systems Consultancy",
+    description: "Verplex Solutions helps growing South African businesses take on more work without taking on more admin. We find where work gets stuck, redesign how it flows, then build the infrastructure that keeps it running: one platform where your team and your clients get work done, instead of jumping between spreadsheets, email and WhatsApp. Clients own what we build, and every project is measured in hours saved and revenue gained.",
+    link: "https://verplexsolutions.vercel.app/",
     frontImage: "/verplex-front.jpg",
     backImage: "/verplex-back.jpg",
   },
