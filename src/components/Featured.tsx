@@ -49,7 +49,7 @@ const featured: FeaturedProject[] = [
       { value: 'Top 3', label: 'split the pool' },
     ],
     url: 'https://arena-poolz.vercel.app/',
-    page: { src: '/featured/arena-pools-page.webp', width: 1920, height: 1200 },
+    page: { src: '/featured/arena-pools-page.webp', width: 1440, height: 3320 },
     phone: '/featured/arena-pools-phone.webp',
     glow: 'rgb(52 200 224 / 0.26)',
   },
