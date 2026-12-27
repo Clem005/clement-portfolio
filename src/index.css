@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 /* Brand new Tailwind v4 import */
 @import "tailwindcss";
@@ -7,6 +7,12 @@
 @theme {
   --font-sans: 'Inter', sans-serif;
   --font-serif: "Playfair Display", serif;
+  /* One step lighter than Tailwind's defaults, for finer body text on black.
+     Playfair has no weight below 400, so headings are unaffected. */
+  --font-weight-light: 250;
+  --font-weight-normal: 300;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
   --color-black: #000000;
   --color-white: #ffffff;
   --color-muted: #a3a3a3;
@@ -14,7 +20,7 @@
 
 @layer base {
   body {
-    @apply bg-black text-white font-sans antialiased overflow-x-hidden;
+    @apply bg-black text-white font-sans font-normal antialiased overflow-x-hidden;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -54,8 +60,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .depth-section {
-    --depth-tilt: 7deg;
-    --depth-scale: 0.96;
+    --depth-tilt: 16deg;
+    --depth-scale: 0.9;
   }
   .depth-section > * {
     /* Pivot below the part of the section that is visible while it enters,
@@ -65,13 +71,13 @@
 
   @media (max-width: 767px) {
     .depth-section {
-      --depth-tilt: 3.5deg;
-      --depth-scale: 0.98;
+      --depth-tilt: 8deg;
+      --depth-scale: 0.95;
     }
   }
 
   /* Scroll-driven: progress follows scroll position, so the section is always
-     flat by the time its top is 45% of the viewport up from the bottom edge,
+     flat by the time its top is 65% of the viewport up from the bottom edge,
      however fast the visitor scrolls. Runs off the main thread. */
   @supports (animation-timeline: view()) {
     .depth-section {
@@ -80,7 +86,7 @@
     .depth-section > * {
       animation: depth-settle both cubic-bezier(0.22, 1, 0.36, 1);
       animation-timeline: --depth;
-      animation-range: entry 10vh entry 45vh;
+      animation-range: entry 5vh entry 65vh;
     }
   }
 
@@ -101,12 +107,12 @@
       the reveal motion's `transform` instead of fighting it.
       Tied to the section's own scroll timeline, so it travels with the section. */
 @keyframes parallax-back {
-  from { translate: 0 -20px; }
-  to   { translate: 0 20px; }
+  from { translate: 0 -45px; }
+  to   { translate: 0 45px; }
 }
 @keyframes parallax-front {
-  from { translate: 0 10px; }
-  to   { translate: 0 -10px; }
+  from { translate: 0 18px; }
+  to   { translate: 0 -18px; }
 }
 
 @supports (animation-timeline: view()) {

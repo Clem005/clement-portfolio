@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Send, CheckCircle2 } from 'lucide-react';
-import { revealGroup, revealItem, useReveal } from '../lib/motion';
+import { revealGroup, revealHeading, revealItem, useReveal } from '../lib/motion';
 
 const GitHubLogo = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -59,7 +59,7 @@ export default function Contact() {
         
         {/* LEFT SIDE: Text & Socials */}
         <div className="flex-1 flex flex-col">
-          <motion.h2 variants={revealItem} className="text-4xl md:text-5xl font-serif text-white mb-6">
+          <motion.h2 variants={revealHeading} className="origin-bottom text-4xl md:text-5xl font-serif text-white mb-6">
             Let's Connect
           </motion.h2>
           

@@ -1,5 +1,5 @@
 import { motion, type Variants } from 'framer-motion';
-import { revealGroup, revealItem, useReveal } from '../lib/motion';
+import { revealGroup, revealHeading, revealItem, useReveal } from '../lib/motion';
 
 const REVEAL_TRANSITION = { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const };
 
@@ -40,7 +40,7 @@ export default function About() {
           className="flex-1 flex flex-col z-10 w-full"
         >
           {/* Parallax: heading slightly in front of the body text, images slightly behind */}
-          <motion.h2 variants={revealItem} className="parallax-front text-4xl md:text-5xl font-serif text-white mb-8">
+          <motion.h2 variants={revealHeading} className="origin-bottom parallax-front text-4xl md:text-5xl font-serif text-white mb-8">
             The Approach
           </motion.h2>
 

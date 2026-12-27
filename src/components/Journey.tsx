@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
-import { revealItem, useReveal } from '../lib/motion';
+import { revealCard, revealHeading, useReveal } from '../lib/motion';
 import TiltCard from './TiltCard';
 
 const venturesData = [
@@ -77,9 +77,9 @@ export default function Journey() {
     <section id="journey" className="w-full py-16 lg:py-24 bg-black flex flex-col items-center px-4 md:px-8 overflow-hidden">
       
       <motion.h2
-        variants={revealItem}
+        variants={revealHeading}
         {...reveal}
-        className="text-4xl md:text-5xl font-serif text-white mb-12 lg:mb-20 text-center tracking-wide"
+        className="origin-bottom text-4xl md:text-5xl font-serif text-white mb-12 lg:mb-20 text-center tracking-wide"
       >
         Professional Ventures
       </motion.h2>
@@ -92,7 +92,7 @@ export default function Journey() {
           return (
             <motion.div
               key={item.id}
-              variants={revealItem}
+              variants={revealCard}
               {...reveal}
             >
             <TiltCard

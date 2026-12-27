@@ -1,7 +1,7 @@
 import { useRef, type HTMLAttributes, type PointerEvent } from 'react';
 
 /** Maximum tilt towards the pointer, in degrees. */
-const MAX_TILT = 5;
+const MAX_TILT = 7;
 
 /**
  * A card that tilts slightly towards a mouse pointer, with a soft light that

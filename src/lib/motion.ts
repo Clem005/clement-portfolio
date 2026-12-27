@@ -22,6 +22,24 @@ export const revealItem: Variants = {
   }),
 };
 
+/** A section heading that stands up from lying flat. Pair with `origin-bottom`. */
+export const revealHeading: Variants = {
+  hidden: { opacity: 0, y: 28, rotateX: -65, transformPerspective: 700 },
+  visible: { opacity: 1, y: 0, rotateX: 0, transformPerspective: 700, transition: { duration: 0.95, ease: EASE_OUT } },
+};
+
+/** A card that swings up into place. Pass `custom={n}` to delay it by n stagger steps. */
+export const revealCard: Variants = {
+  hidden: { opacity: 0, y: 70, rotateX: -24, transformPerspective: 1000 },
+  visible: (step: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transformPerspective: 1000,
+    transition: { duration: 0.9, ease: EASE_OUT, delay: step * 0.12 },
+  }),
+};
+
 /** A container whose `revealItem` children appear one after another. */
 export const revealGroup: Variants = {
   hidden: {},

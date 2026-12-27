@@ -1,13 +1,26 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  // Leaving the hero: the camera pushes in on the photo while the name tips back and away.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const bannerScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
+  const bannerY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const nameRotateX = useTransform(scrollYProgress, [0, 0.8], [0, 55]);
+  const nameY = useTransform(scrollYProgress, [0, 0.8], [0, -140]);
+  const nameOpacity = useTransform(scrollYProgress, [0.25, 0.75], [1, 0]);
+
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-black flex justify-center items-center">
+    <section ref={ref} className="relative w-full h-screen overflow-hidden bg-black flex justify-center items-center">
       
       {/* 1. Background Banner Image - z-0 */}
       <div className="absolute inset-0 z-0">
-        <img 
+        <motion.img 
+          style={reduceMotion ? undefined : { scale: bannerScale, y: bannerY }}
           src="/banner.png" 
           alt="Banner" 
           className="w-full h-full object-cover"
@@ -19,7 +32,10 @@ export default function Hero() {
       </div>
 
       {/* 2. Big Background Text - z-10 */}
-      <div className="absolute inset-0 z-10 flex justify-center items-center pointer-events-none -mt-32">
+      <motion.div
+        style={reduceMotion ? undefined : { rotateX: nameRotateX, y: nameY, opacity: nameOpacity, transformPerspective: 900 }}
+        className="absolute inset-0 z-10 flex justify-center items-center pointer-events-none -mt-32"
+      >
         <motion.h1 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -28,7 +44,7 @@ export default function Hero() {
         >
           Clement Ibeneche
         </motion.h1>
-      </div>
+      </motion.div>
 
       {/* 3. Foreground Subject (The Cutout) - z-20 */}
       <motion.div 

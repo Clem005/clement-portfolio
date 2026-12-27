@@ -39,6 +39,7 @@ export default function Navbar({ view, onViewChange }: NavbarProps) {
   }, []);
 
   const navLinks = [
+    { name: 'FLAGSHIP', href: '#flagship' },
     { name: 'ABOUT', href: '#about' },
     { name: 'JOURNEY', href: '#journey' },
     { name: 'PROJECTS', href: '#projects' },
@@ -47,8 +48,9 @@ export default function Navbar({ view, onViewChange }: NavbarProps) {
 
   return (
     <>
+      {/* The border is always there and only fades: removing it would animate its colour to white and flash a line */}
       {/* Nav height driven by logo — py-1.5 wraps it tightly */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-black/50 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}>
+      <nav className={`fixed top-0 w-full z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${scrolled ? 'bg-black/50 backdrop-blur-md border-white/5' : 'bg-transparent border-transparent'}`}>
         <div className="max-w-[90%] mx-auto flex justify-between items-center py-1.5">
 
           <button

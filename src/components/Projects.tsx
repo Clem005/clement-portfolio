@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink } from 'lucide-react';
-import { revealItem, useReveal } from '../lib/motion';
-import { tidyText } from '../lib/text';
+import { revealCard, revealHeading, useReveal } from '../lib/motion';
+import { absoluteUrl, tidyText } from '../lib/text';
 import TiltCard from './TiltCard';
 
 const GitHubLogo = () => (
@@ -40,6 +40,7 @@ export default function Projects() {
           title: tidyText(project.title),
           description: tidyText(project.description),
           outcomes: tidyText(project.outcomes),
+          liveUrl: absoluteUrl(project.liveUrl),
           tags: (project.tags ?? []).map(tidyText),
         })));
       } catch (error) {
@@ -71,9 +72,9 @@ export default function Projects() {
       <div className="max-w-6xl w-full flex flex-col items-center">
         
         <motion.h2
-          variants={revealItem}
+          variants={revealHeading}
           {...reveal}
-          className="text-4xl md:text-5xl font-serif text-white mb-12 lg:mb-20 text-center tracking-wide"
+          className="origin-bottom text-4xl md:text-5xl font-serif text-white mb-12 lg:mb-20 text-center tracking-wide"
         >
           Selected Projects
         </motion.h2>
@@ -90,7 +91,7 @@ export default function Projects() {
             {projects.map((project, idx) => (
               <motion.div
                 key={project.id}
-                variants={revealItem}
+                variants={revealCard}
                 {...reveal}
                 custom={idx % 3} // stagger cards that share a row
               >

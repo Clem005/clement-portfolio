@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AudienceQuestion from './components/AudienceQuestion';
 import DepthSection from './components/DepthSection';
+import Featured from './components/Featured';
 import Skills from './components/Skills';
 import About from './components/About';
 import Journey from './components/Journey';
@@ -16,9 +17,10 @@ import Footer from './components/Footer';
 import Admin from './pages/Admin'; // <-- Import Admin Page
 import { CV_FILENAME, CV_URL, prefersReducedMotion, readInitialView, rememberView, type View } from './lib/view';
 
-type SectionKey = 'about' | 'projects' | 'journey' | 'skills' | 'experience' | 'contact';
+type SectionKey = 'featured' | 'about' | 'projects' | 'journey' | 'skills' | 'experience' | 'contact';
 
 const sections: Record<SectionKey, ComponentType> = {
+  featured: Featured,
   about: About,
   projects: Projects,
   journey: Journey,
@@ -29,8 +31,8 @@ const sections: Record<SectionKey, ComponentType> = {
 
 // Section order per audience. Every section appears in both; only order differs.
 const viewOrder: Record<View, SectionKey[]> = {
-  business: ['about', 'projects', 'journey', 'skills', 'experience', 'contact'],
-  cv: ['experience', 'skills', 'projects', 'journey', 'about', 'contact'],
+  business: ['featured', 'about', 'projects', 'journey', 'skills', 'experience', 'contact'],
+  cv: ['featured', 'experience', 'skills', 'projects', 'journey', 'about', 'contact'],
 };
 
 function Portfolio() {
@@ -85,8 +87,11 @@ function Portfolio() {
         )}
         {domOrder.map((key) => {
           const Section = sections[key];
+          const style = { order: viewOrder[view].indexOf(key) };
+          // Flagship projects run their own 3D scroll motion; tilting the whole section too would fight them.
+          if (key === 'featured') return <div key={key} className="w-full" style={style}><Section /></div>;
           return (
-            <DepthSection key={key} style={{ order: viewOrder[view].indexOf(key) }}>
+            <DepthSection key={key} style={style}>
               <Section />
             </DepthSection>
           );

@@ -12,6 +12,13 @@ export function tidyText(text: string | null | undefined): string {
     .trim();
 }
 
+/** Adds https:// to links saved without it ("site.com"), which browsers would treat as a page on this site. */
+export function absoluteUrl(url: string | null | undefined): string | undefined {
+  const text = url?.trim();
+  if (!text) return undefined;
+  return /^https?:\/\//i.test(text) ? text : `https://${text}`;
+}
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 /**

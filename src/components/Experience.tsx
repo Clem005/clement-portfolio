@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight } from 'lucide-react';
-import { revealItem, useReveal } from '../lib/motion';
+import { revealHeading, revealItem, useReveal } from '../lib/motion';
 import { byMostRecent, tidyText } from '../lib/text';
 import TiltCard from './TiltCard';
 
@@ -64,9 +64,9 @@ export default function Experience() {
       <div className="max-w-6xl w-full flex flex-col items-center">
         
         <motion.h2
-          variants={revealItem}
+          variants={revealHeading}
           {...reveal}
-          className="text-4xl md:text-5xl font-serif text-white mb-12 lg:mb-20 text-center tracking-wide"
+          className="origin-bottom text-4xl md:text-5xl font-serif text-white mb-12 lg:mb-20 text-center tracking-wide"
         >
           Experience
         </motion.h2>
